@@ -128,8 +128,8 @@ function Footer() {
             className="h-10 w-auto shrink-0 sm:h-8 lg:h-12 brightness-0 invert"
           />
           <p className="mt-3 max-w-sm text-sm text-brand-300">
-            Skrining kekuatan dan kesulitan emosi serta perilaku remaja (SDQ).
-            Bukan pengganti diagnosis tenaga profesional.
+            Skrining kekuatan dan kesulitan emosi serta perilaku remaja. Bukan
+            pengganti diagnosis tenaga profesional.
           </p>
         </div>
         <div>
@@ -162,7 +162,7 @@ function Footer() {
             <li>{APP.address}</li>
             <li>WA {APP.phone}</li>
             <li>IG @{APP.ig}</li>
-            <li>{APP.email}</li>
+            {/* <li>{APP.email}</li> */}
           </ul>
         </div>
       </div>

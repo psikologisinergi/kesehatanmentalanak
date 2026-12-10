@@ -3,25 +3,121 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --color-ink: #0f2a43;
-  --color-brand-50: #f3f8fd;
-  --color-brand-100: #e4eefa;
-  --color-brand-200: #cfe1f5;
-  --color-brand-300: #abcaed;
-  --color-brand-400: #80abde;
-  --color-brand-500: #5b8fcc;
-  --color-brand-600: #4073b1;
-  --color-brand-700: #345d91;
-  --color-brand-800: #2c4c75;
-  --color-brand-900: #1f3552;
+  --color-brand-50: #e4eff4;
+  --color-brand-100: #c2dbe5;
+  --color-brand-200: #a7d0e1;
+  --color-brand-300: #86c5df;
+  --color-brand-400: #57bae2;
+  --color-brand-500: #18a7e2;
+  --color-brand-600: #0b91c9;
+  --color-brand-700: #037bad;
+  --color-brand-800: #04678f;
+  --color-brand-900: #013b54;
 }
 
-html { scroll-behavior: smooth; }
-body { background: #f6faff; color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-::selection { background: var(--color-brand-200); }
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: #f6faff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--color-brand-200);
+}
 
-@keyframes breathe { 0%,100% { transform: scale(1); opacity: .55 } 50% { transform: scale(1.12); opacity: .9 } }
-.breathe { animation: breathe 6s ease-in-out infinite; }
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.9;
+  }
+}
+.breathe {
+  animation: breathe 6s ease-in-out infinite;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes anim-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes anim-wave {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+@keyframes anim-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes anim-twinkle {
+  0%,
+  100% {
+    transform: scale(0.75);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+.anim-float {
+  animation: anim-float 5s ease-in-out infinite;
+}
+.anim-float2 {
+  animation: anim-float 5.8s ease-in-out -2s infinite;
+}
+.anim-wave {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: anim-wave 1.6s ease-in-out infinite;
+}
+.anim-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: anim-blink 4.5s infinite;
+}
+.anim-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: anim-twinkle 3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-float,
+  .anim-float2,
+  .anim-wave,
+  .anim-blink,
+  .anim-twinkle {
+    animation: none !important;
+  }
 }
