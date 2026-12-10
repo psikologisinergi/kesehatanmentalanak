@@ -105,7 +105,11 @@ export default function Hasil() {
               year: "numeric",
             })}
           </p>
-
+          <p className="mt-6 text-xs leading-relaxed text-red-700/90 rounded-[1.5rem] bg-red-50 p-4 shadow-xl shadow-brand-900/5 ring-1 ring-red-300 md:p-6">
+            Hasil ini merupakan gambaran awal, bukan diagnosis final. Jika Anda
+            merasa tidak aman, segera hubungi layanan darurat 112 atau orang
+            dewasa tepercaya.
+          </p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -139,10 +143,16 @@ export default function Hasil() {
                   setBusy(false);
                 }
               }}
-              className="w-full rounded-full bg-brand-700 px-7 py-3.5 mt-3 font-semibold text-white hover:bg-brand-600 disabled:opacity-50"
+              className="rounded-full bg-brand-700 px-7 py-3.5 mt-3 font-semibold text-white hover:bg-brand-600 disabled:opacity-50 mr-2"
             >
               {busy ? "Menyiapkan…" : "Unduh PDF"}
             </button>
+            <Link
+              to={`/rating/${id}`}
+              className="rounded-full text-center border border-brand-300 px-7 py-3.5 font-semibold text-brand-800 hover:bg-white"
+            >
+              Beri penilaian
+            </Link>
           </motion.div>
 
           <section className="mt-6 rounded-[2rem] bg-white p-7 ring-1 ring-brand-100">
@@ -234,11 +244,6 @@ export default function Hasil() {
             <Kontak />
           </section>
 
-          <p className="mt-6 text-xs leading-relaxed text-brand-800/60">
-            Hasil ini merupakan gambaran awal, bukan diagnosis final. Jika Anda
-            merasa tidak aman, segera hubungi layanan darurat 112 atau orang
-            dewasa tepercaya.
-          </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <button
               disabled={busy}
@@ -256,7 +261,7 @@ export default function Hasil() {
             </button>
             <Link
               to={`/rating/${id}`}
-              className="rounded-full border border-brand-300 px-7 py-3.5 font-semibold text-brand-800 hover:bg-white"
+              className="rounded-full text-center border border-brand-300 px-7 py-3.5 font-semibold text-brand-800 hover:bg-white"
             >
               Beri penilaian
             </Link>
